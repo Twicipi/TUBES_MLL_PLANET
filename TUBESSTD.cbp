@@ -35,6 +35,7 @@
 		<Unit filename="TATA_SURYA.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="planet.cpp" />
+		<Unit filename="satelit.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

@@ -33,6 +33,7 @@ struct ElmParent {
     infotypeParent info;
     adrParent next;
     adrChild firstChild;
+};
 
 struct ListParent {
     adrParent first;
