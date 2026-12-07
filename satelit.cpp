@@ -1,4 +1,5 @@
 #include "TATA_SURYA.h"
+#include <cmath>
 
 adrChild createChild(infotypeChild data)
 {
@@ -96,10 +97,63 @@ void printChild(adrParent P)
     {
         cout << "   " << no << ". " << C->info.namaSatelit
              << " | Diameter: " << C->info.diameter << " km"
-             << " | Ditemukan: " << C->info.tahunDitemukan << endl;
+             << " | Ditemukan: ";
+        if (C->info.tahunDitemukan > 0)
+        {
+            cout << C->info.tahunDitemukan << endl;
+        }
+        else
+        {
+            cout << "zaman kuno" << endl;
+        }
         C = C->next;
         no++;
     }
+}
+
+void updateChild(adrParent P, string namaSatelit, infotypeChild dataBaru)
+{
+    adrChild C = findChild(P, namaSatelit);
+    if (C == nullptr)
+    {
+        cout << "[Info] Satelit \"" << namaSatelit << "\" tidak ditemukan, update dibatalkan." << endl;
+        return;
+    }
+    C->info = dataBaru;
+}
+
+adrChild tabrakanSatelit(adrParent P, string namaA, string namaB)
+{
+    adrChild A = findChild(P, namaA);
+    adrChild B = findChild(P, namaB);
+    if (A == nullptr || B == nullptr || A == B)
+    {
+        cout << "[Info] Tabrakan dibatalkan, satelit tidak valid." << endl;
+        return nullptr;
+    }
+
+    adrChild besar = A;
+    adrChild kecil = B;
+    if (B->info.diameter > A->info.diameter)
+    {
+        besar = B;
+        kecil = A;
+    }
+
+    infotypeChild dataBaru = besar->info;
+    double volume = pow(besar->info.diameter, 3) + pow(kecil->info.diameter, 3);
+    dataBaru.diameter = round(cbrt(volume) * 10.0) / 10.0;
+
+    string namaBesar = besar->info.namaSatelit;
+    string namaKecil = kecil->info.namaSatelit;
+
+    updateChild(P, namaBesar, dataBaru);
+
+    adrChild hancur;
+    deleteChild(P, namaKecil, hancur);
+    dealokasiChild(hancur);
+
+    return findChild(P, namaBesar);
 }
 
 int countSatelit(adrParent P)
