@@ -50,7 +50,6 @@ void deleteParent(ListParent &L, string namaPlanet, adrParent &P)
         return;
     }
 
-    // Kosongkan dulu list satelit milik planet sebelum planet dilepas.
     adrChild C = P->firstChild;
     while (C != nullptr)
     {
