@@ -32,12 +32,7 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Linker>
-			<Add library="gdi32" />
-		</Linker>
-		<Unit filename="ANIMASI.h" />
 		<Unit filename="TATA_SURYA.h" />
-		<Unit filename="animasi.cpp" />
 		<Unit filename="main.cpp" />
 		<Unit filename="planet.cpp" />
 		<Unit filename="satelit.cpp" />

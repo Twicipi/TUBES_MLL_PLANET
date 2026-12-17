@@ -5,26 +5,26 @@ adrChild createChild(infotypeChild data)
 {
     adrChild C = new ElmChild;
     C->info = data;
-    C->next = nullptr;
+    C->next = NIL;
     return C;
 }
 
 void insertChild(adrParent P, adrChild C)
 {
-    if (P == nullptr)
+    if (P == NIL)
     {
-        cout << "[Info] Planet tidak ditemukan, satelit gagal ditambahkan." << endl;
+        cout << "Planet tidak ditemukan, satelit gagal ditambahkan." << endl;
         return;
     }
 
-    if (P->firstChild == nullptr)
+    if (isEmptyChild(P))
     {
         P->firstChild = C;
     }
     else
     {
         adrChild Q = P->firstChild;
-        while (Q->next != nullptr)
+        while (Q->next != NIL)
         {
             Q = Q->next;
         }
@@ -34,29 +34,25 @@ void insertChild(adrParent P, adrChild C)
 
 adrChild findChild(adrParent P, string namaSatelit)
 {
-    if (P == nullptr)
+    if (P == NIL)
     {
-        return nullptr;
+        return NIL;
     }
 
     adrChild C = P->firstChild;
-    while (C != nullptr)
+    while (C != NIL && C->info.namaSatelit != namaSatelit)
     {
-        if (C->info.namaSatelit == namaSatelit)
-        {
-            return C;
-        }
         C = C->next;
     }
-    return nullptr;
+    return C;
 }
 
 void deleteChild(adrParent P, string namaSatelit, adrChild &C)
 {
     C = findChild(P, namaSatelit);
-    if (C == nullptr)
+    if (C == NIL)
     {
-        cout << "[Info] Satelit \"" << namaSatelit << "\" tidak ditemukan." << endl;
+        cout << "Satelit \"" << namaSatelit << "\" tidak ditemukan." << endl;
         return;
     }
 
@@ -66,34 +62,34 @@ void deleteChild(adrParent P, string namaSatelit, adrChild &C)
     }
     else
     {
-        adrChild prev = P->firstChild;
-        while (prev->next != C)
+        adrChild prec = P->firstChild;
+        while (prec->next != C)
         {
-            prev = prev->next;
+            prec = prec->next;
         }
-        prev->next = C->next;
+        prec->next = C->next;
     }
-    C->next = nullptr;
+    C->next = NIL;
 }
 
 void printChild(adrParent P)
 {
-    if (P == nullptr)
+    if (P == NIL)
     {
-        cout << "[Info] Planet tidak ditemukan." << endl;
+        cout << "Planet tidak ditemukan." << endl;
         return;
     }
 
-    if (P->firstChild == nullptr)
+    if (isEmptyChild(P))
     {
-        cout << "   Satelit: belum ada satelit yang tercatat." << endl;
+        cout << "   Satelit: belum ada satelit." << endl;
         return;
     }
 
     adrChild C = P->firstChild;
     int no = 1;
     cout << "   Satelit (" << countSatelit(P) << "):" << endl;
-    while (C != nullptr)
+    while (C != NIL)
     {
         cout << "   " << no << ". " << C->info.namaSatelit
              << " | Diameter: " << C->info.diameter << " km"
@@ -114,9 +110,9 @@ void printChild(adrParent P)
 void updateChild(adrParent P, string namaSatelit, infotypeChild dataBaru)
 {
     adrChild C = findChild(P, namaSatelit);
-    if (C == nullptr)
+    if (C == NIL)
     {
-        cout << "[Info] Satelit \"" << namaSatelit << "\" tidak ditemukan, update dibatalkan." << endl;
+        cout << "Satelit \"" << namaSatelit << "\" tidak ditemukan." << endl;
         return;
     }
     C->info = dataBaru;
@@ -126,10 +122,10 @@ adrChild tabrakanSatelit(adrParent P, string namaA, string namaB)
 {
     adrChild A = findChild(P, namaA);
     adrChild B = findChild(P, namaB);
-    if (A == nullptr || B == nullptr || A == B)
+    if (A == NIL || B == NIL || A == B)
     {
-        cout << "[Info] Tabrakan dibatalkan, satelit tidak valid." << endl;
-        return nullptr;
+        cout << "Tabrakan dibatalkan, satelit tidak valid." << endl;
+        return NIL;
     }
 
     adrChild besar = A;
@@ -149,7 +145,7 @@ adrChild tabrakanSatelit(adrParent P, string namaA, string namaB)
 
     updateChild(P, namaBesar, dataBaru);
 
-    adrChild hancur;
+    adrChild hancur = NIL;
     deleteChild(P, namaKecil, hancur);
     dealokasiChild(hancur);
 
@@ -158,14 +154,14 @@ adrChild tabrakanSatelit(adrParent P, string namaA, string namaB)
 
 int countSatelit(adrParent P)
 {
-    if (P == nullptr)
+    if (P == NIL)
     {
         return 0;
     }
 
     int jumlah = 0;
     adrChild C = P->firstChild;
-    while (C != nullptr)
+    while (C != NIL)
     {
         jumlah++;
         C = C->next;
@@ -175,14 +171,14 @@ int countSatelit(adrParent P)
 
 adrChild findLargestSatelit(ListParent L)
 {
-    adrChild terbesar = nullptr;
+    adrChild terbesar = NIL;
     adrParent P = L.first;
-    while (P != nullptr)
+    while (P != NIL)
     {
         adrChild C = P->firstChild;
-        while (C != nullptr)
+        while (C != NIL)
         {
-            if (terbesar == nullptr || C->info.diameter > terbesar->info.diameter)
+            if (terbesar == NIL || C->info.diameter > terbesar->info.diameter)
             {
                 terbesar = C;
             }
