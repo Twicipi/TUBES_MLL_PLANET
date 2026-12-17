@@ -28,20 +28,18 @@ int main()
         tampilkanMenu();
         cout << "Pilih menu: ";
         cin >> pilihan;
-        cin.ignore();
 
         if (pilihan == 1)
         {
             infotypeParent data;
             cout << "Nama planet: ";
-            getline(cin, data.namaPlanet);
+            cin >> data.namaPlanet;
             cout << "Tipe planet: ";
-            getline(cin, data.tipePlanet);
+            cin >> data.tipePlanet;
             cout << "Jarak dari Matahari (juta km): ";
             cin >> data.jarakMatahari;
             cout << "Diameter (km): ";
             cin >> data.diameter;
-            cin.ignore();
 
             adrParent P = createParent(data);
             insertParent(L, P);
@@ -51,7 +49,7 @@ int main()
         {
             string namaPlanet;
             cout << "Nama planet yang akan dihapus: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
 
             adrParent P = nullptr;
             deleteParent(L, namaPlanet, P);
@@ -65,7 +63,7 @@ int main()
         {
             string namaPlanet;
             cout << "Nama planet yang dicari: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
 
             adrParent P = findParent(L, namaPlanet);
             if (P == nullptr)
@@ -85,7 +83,7 @@ int main()
         {
             string namaPlanet;
             cout << "Nama planet yang akan diupdate: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
 
             if (findParent(L, namaPlanet) == nullptr)
             {
@@ -95,14 +93,13 @@ int main()
             {
                 infotypeParent dataBaru;
                 cout << "Nama planet baru: ";
-                getline(cin, dataBaru.namaPlanet);
+                cin >> dataBaru.namaPlanet;
                 cout << "Tipe planet baru: ";
-                getline(cin, dataBaru.tipePlanet);
+                cin >> dataBaru.tipePlanet;
                 cout << "Jarak dari Matahari baru (juta km): ";
                 cin >> dataBaru.jarakMatahari;
                 cout << "Diameter baru (km): ";
                 cin >> dataBaru.diameter;
-                cin.ignore();
 
                 updateParent(L, namaPlanet, dataBaru);
                 cout << "Data planet berhasil diupdate." << endl;
@@ -116,7 +113,7 @@ int main()
         {
             string namaPlanet;
             cout << "Tambahkan satelit ke planet: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
 
             adrParent P = findParent(L, namaPlanet);
             if (P == nullptr)
@@ -127,12 +124,11 @@ int main()
             {
                 infotypeChild data;
                 cout << "Nama satelit: ";
-                getline(cin, data.namaSatelit);
+                cin >> data.namaSatelit;
                 cout << "Diameter (km): ";
                 cin >> data.diameter;
                 cout << "Tahun ditemukan: ";
                 cin >> data.tahunDitemukan;
-                cin.ignore();
 
                 adrChild C = createChild(data);
                 insertChild(P, C);
@@ -143,9 +139,9 @@ int main()
         {
             string namaPlanet, namaSatelit;
             cout << "Nama planet: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
             cout << "Nama satelit yang akan dihapus: ";
-            getline(cin, namaSatelit);
+            cin >> namaSatelit;
 
             adrParent P = findParent(L, namaPlanet);
             if (P == nullptr)
@@ -167,9 +163,9 @@ int main()
         {
             string namaPlanet, namaSatelit;
             cout << "Nama planet: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
             cout << "Nama satelit yang akan diupdate: ";
-            getline(cin, namaSatelit);
+            cin >> namaSatelit;
 
             adrParent P = findParent(L, namaPlanet);
             if (P == nullptr)
@@ -184,12 +180,11 @@ int main()
             {
                 infotypeChild dataBaru;
                 cout << "Nama satelit baru: ";
-                getline(cin, dataBaru.namaSatelit);
+                cin >> dataBaru.namaSatelit;
                 cout << "Diameter baru (km): ";
                 cin >> dataBaru.diameter;
                 cout << "Tahun ditemukan baru: ";
                 cin >> dataBaru.tahunDitemukan;
-                cin.ignore();
 
                 updateChild(P, namaSatelit, dataBaru);
                 cout << "Data satelit berhasil diupdate." << endl;
@@ -199,7 +194,7 @@ int main()
         {
             string namaPlanet, namaA, namaB;
             cout << "Nama planet: ";
-            getline(cin, namaPlanet);
+            cin >> namaPlanet;
 
             adrParent P = findParent(L, namaPlanet);
             if (P == nullptr)
@@ -209,9 +204,9 @@ int main()
             else
             {
                 cout << "Nama satelit pertama: ";
-                getline(cin, namaA);
+                cin >> namaA;
                 cout << "Nama satelit kedua: ";
-                getline(cin, namaB);
+                cin >> namaB;
 
                 adrChild hasil = tabrakanSatelit(P, namaA, namaB);
                 if (hasil != nullptr)
