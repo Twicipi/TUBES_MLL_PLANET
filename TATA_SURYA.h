@@ -4,8 +4,6 @@
 #include <iostream>
 #include <string>
 
-#define NIL NULL
-
 using namespace std;
 
 struct Planet {

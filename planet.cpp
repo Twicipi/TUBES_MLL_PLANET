@@ -2,15 +2,15 @@
 
 void createList(ListParent &L)
 {
-    L.first = NIL;
+    L.first = nullptr;
 }
 
 adrParent createParent(infotypeParent data)
 {
     adrParent P = new ElmParent;
     P->info = data;
-    P->next = NIL;
-    P->firstChild = NIL;
+    P->next = nullptr;
+    P->firstChild = nullptr;
     return P;
 }
 
@@ -23,7 +23,7 @@ void insertParent(ListParent &L, adrParent P)
     else
     {
         adrParent Q = L.first;
-        while (Q->next != NIL)
+        while (Q->next != nullptr)
         {
             Q = Q->next;
         }
@@ -34,7 +34,7 @@ void insertParent(ListParent &L, adrParent P)
 adrParent findParent(ListParent L, string namaPlanet)
 {
     adrParent P = L.first;
-    while (P != NIL && P->info.namaPlanet != namaPlanet)
+    while (P != nullptr && P->info.namaPlanet != namaPlanet)
     {
         P = P->next;
     }
@@ -44,7 +44,7 @@ adrParent findParent(ListParent L, string namaPlanet)
 void deleteParent(ListParent &L, string namaPlanet, adrParent &P)
 {
     P = findParent(L, namaPlanet);
-    if (P == NIL)
+    if (P == nullptr)
     {
         cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
         return;
@@ -52,13 +52,13 @@ void deleteParent(ListParent &L, string namaPlanet, adrParent &P)
 
     // Kosongkan dulu list satelit milik planet sebelum planet dilepas.
     adrChild C = P->firstChild;
-    while (C != NIL)
+    while (C != nullptr)
     {
         adrChild hapus = C;
         C = C->next;
         dealokasiChild(hapus);
     }
-    P->firstChild = NIL;
+    P->firstChild = nullptr;
 
     if (P == L.first)
     {
@@ -73,7 +73,7 @@ void deleteParent(ListParent &L, string namaPlanet, adrParent &P)
         }
         prec->next = P->next;
     }
-    P->next = NIL;
+    P->next = nullptr;
 }
 
 void printParent(ListParent L)
@@ -87,7 +87,7 @@ void printParent(ListParent L)
     adrParent P = L.first;
     int no = 1;
     cout << "=== DAFTAR PLANET TATA SURYA ===" << endl;
-    while (P != NIL)
+    while (P != nullptr)
     {
         cout << no << ". " << P->info.namaPlanet
              << " | Tipe: " << P->info.tipePlanet
@@ -109,7 +109,7 @@ void printAll(ListParent L)
     adrParent P = L.first;
     int no = 1;
     cout << "=== DATA TATA SURYA & SATELIT ===" << endl;
-    while (P != NIL)
+    while (P != nullptr)
     {
         cout << no << ". Planet: " << P->info.namaPlanet
              << " (" << P->info.tipePlanet << ")" << endl;

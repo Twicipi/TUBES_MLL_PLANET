@@ -53,9 +53,9 @@ int main()
             cout << "Nama planet yang akan dihapus: ";
             getline(cin, namaPlanet);
 
-            adrParent P = NIL;
+            adrParent P = nullptr;
             deleteParent(L, namaPlanet, P);
-            if (P != NIL)
+            if (P != nullptr)
             {
                 dealokasiParent(P);
                 cout << "Planet berhasil dihapus." << endl;
@@ -68,7 +68,7 @@ int main()
             getline(cin, namaPlanet);
 
             adrParent P = findParent(L, namaPlanet);
-            if (P == NIL)
+            if (P == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
@@ -87,7 +87,7 @@ int main()
             cout << "Nama planet yang akan diupdate: ";
             getline(cin, namaPlanet);
 
-            if (findParent(L, namaPlanet) == NIL)
+            if (findParent(L, namaPlanet) == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
@@ -119,7 +119,7 @@ int main()
             getline(cin, namaPlanet);
 
             adrParent P = findParent(L, namaPlanet);
-            if (P == NIL)
+            if (P == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
@@ -148,15 +148,15 @@ int main()
             getline(cin, namaSatelit);
 
             adrParent P = findParent(L, namaPlanet);
-            if (P == NIL)
+            if (P == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
             else
             {
-                adrChild C = NIL;
+                adrChild C = nullptr;
                 deleteChild(P, namaSatelit, C);
-                if (C != NIL)
+                if (C != nullptr)
                 {
                     dealokasiChild(C);
                     cout << "Satelit berhasil dihapus." << endl;
@@ -172,11 +172,11 @@ int main()
             getline(cin, namaSatelit);
 
             adrParent P = findParent(L, namaPlanet);
-            if (P == NIL)
+            if (P == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
-            else if (findChild(P, namaSatelit) == NIL)
+            else if (findChild(P, namaSatelit) == nullptr)
             {
                 cout << "Satelit \"" << namaSatelit << "\" tidak ditemukan." << endl;
             }
@@ -202,7 +202,7 @@ int main()
             getline(cin, namaPlanet);
 
             adrParent P = findParent(L, namaPlanet);
-            if (P == NIL)
+            if (P == nullptr)
             {
                 cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
             }
@@ -214,7 +214,7 @@ int main()
                 getline(cin, namaB);
 
                 adrChild hasil = tabrakanSatelit(P, namaA, namaB);
-                if (hasil != NIL)
+                if (hasil != nullptr)
                 {
                     cout << "Tabrakan selesai. Satelit tersisa: " << hasil->info.namaSatelit
                          << " (Diameter baru: " << hasil->info.diameter << " km)" << endl;
@@ -231,7 +231,7 @@ int main()
             cout << "Total satelit : " << totalSatelit(L) << endl;
 
             adrChild terbesar = findLargestSatelit(L);
-            if (terbesar == NIL)
+            if (terbesar == nullptr)
             {
                 cout << "Satelit terbesar: belum ada data satelit." << endl;
             }

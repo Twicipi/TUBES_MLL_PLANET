@@ -2,30 +2,30 @@
 
 bool isEmptyParent(ListParent L)
 {
-    return L.first == NIL;
+    return L.first == nullptr;
 }
 
 bool isEmptyChild(adrParent P)
 {
-    return P == NIL || P->firstChild == NIL;
+    return P == nullptr || P->firstChild == nullptr;
 }
 
 void dealokasiParent(adrParent &P)
 {
     delete P;
-    P = NIL;
+    P = nullptr;
 }
 
 void dealokasiChild(adrChild &C)
 {
     delete C;
-    C = NIL;
+    C = nullptr;
 }
 
 void updateParent(ListParent &L, string namaPlanet, infotypeParent dataBaru)
 {
     adrParent P = findParent(L, namaPlanet);
-    if (P == NIL)
+    if (P == nullptr)
     {
         cout << "Planet \"" << namaPlanet << "\" tidak ditemukan." << endl;
         return;
@@ -37,7 +37,7 @@ int nbListParent(ListParent L)
 {
     int jumlah = 0;
     adrParent P = L.first;
-    while (P != NIL)
+    while (P != nullptr)
     {
         jumlah++;
         P = P->next;
@@ -49,7 +49,7 @@ int totalSatelit(ListParent L)
 {
     int total = 0;
     adrParent P = L.first;
-    while (P != NIL)
+    while (P != nullptr)
     {
         total = total + countSatelit(P);
         P = P->next;
@@ -60,11 +60,11 @@ int totalSatelit(ListParent L)
 void delAll(ListParent &L)
 {
     adrParent P = L.first;
-    while (P != NIL)
+    while (P != nullptr)
     {
         adrParent nextParent = P->next;
         adrChild C = P->firstChild;
-        while (C != NIL)
+        while (C != nullptr)
         {
             adrChild nextChild = C->next;
             dealokasiChild(C);
@@ -73,5 +73,5 @@ void delAll(ListParent &L)
         dealokasiParent(P);
         P = nextParent;
     }
-    L.first = NIL;
+    L.first = nullptr;
 }
