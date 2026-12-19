@@ -75,3 +75,82 @@ void delAll(ListParent &L)
     }
     L.first = nullptr;
 }
+
+int ValidasiInputInt(string prompt)
+{
+    string input;
+    while (true)
+    {
+        cout << prompt;
+        cin >> input;
+
+        bool valid = !input.empty();
+        int mulai = 0;
+        if (valid && input[0] == '-')
+        {
+            if (input.length() == 1)
+            {
+                valid = false;
+            }
+            mulai = 1;
+        }
+
+        for (int i = mulai; i < (int)input.length() && valid; i++)
+        {
+            if (input[i] < '0' || input[i] > '9')
+            {
+                valid = false;
+            }
+        }
+
+        if (valid)
+        {
+            return stoi(input);
+        }
+        cout << "Input tidak valid. Masukkan angka bulat." << endl;
+    }
+}
+
+double ValidasiInputDouble(string prompt)
+{
+    string input;
+    while (true)
+    {
+        cout << prompt;
+        cin >> input;
+
+        bool valid = !input.empty();
+        bool adaTitik = false;
+        bool adaAngka = false;
+
+        for (int i = 0; i < (int)input.length() && valid; i++)
+        {
+            if (input[i] >= '0' && input[i] <= '9')
+            {
+                adaAngka = true;
+            }
+            else if (input[i] == '.' && !adaTitik)
+            {
+                adaTitik = true;
+            }
+            else
+            {
+                valid = false;
+            }
+        }
+
+        if (valid && adaAngka)
+        {
+            double nilai = stod(input);
+            if (nilai > 0)
+            {
+                return nilai;
+            }
+            cout << "Nilai harus lebih dari 0." << endl;
+        }
+        else
+        {
+            cout << "Input tidak valid. Masukkan angka positif." << endl;
+        }
+    }
+}

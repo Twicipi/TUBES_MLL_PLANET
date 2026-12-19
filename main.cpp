@@ -27,20 +27,22 @@ int main()
     while (pilihan != 0)
     {
         tampilkanMenu();
-        cout << "Pilih menu: ";
-        cin >> pilihan;
+        pilihan = ValidasiInputInt("Pilih menu: ");
 
         if (pilihan == 1)
         {
             infotypeParent data;
             cout << "Nama planet: ";
             cin >> data.namaPlanet;
+            if (findParent(L, data.namaPlanet) != nullptr)
+            {
+                cout << "Planet \"" << data.namaPlanet << "\" sudah ada." << endl;
+                continue;
+            }
             cout << "Tipe planet: ";
             cin >> data.tipePlanet;
-            cout << "Jarak dari Matahari (juta km): ";
-            cin >> data.jarakMatahari;
-            cout << "Diameter (km): ";
-            cin >> data.diameter;
+            data.jarakMatahari = ValidasiInputDouble("Jarak dari Matahari (juta km): ");
+            data.diameter = ValidasiInputDouble("Diameter (km): ");
 
             adrParent P = createParent(data);
             insertParent(L, P);
@@ -95,12 +97,15 @@ int main()
                 infotypeParent dataBaru;
                 cout << "Nama planet baru: ";
                 cin >> dataBaru.namaPlanet;
+                if (dataBaru.namaPlanet != namaPlanet && findParent(L, dataBaru.namaPlanet) != nullptr)
+                {
+                    cout << "Planet \"" << dataBaru.namaPlanet << "\" sudah ada." << endl;
+                    continue;
+                }
                 cout << "Tipe planet baru: ";
                 cin >> dataBaru.tipePlanet;
-                cout << "Jarak dari Matahari baru (juta km): ";
-                cin >> dataBaru.jarakMatahari;
-                cout << "Diameter baru (km): ";
-                cin >> dataBaru.diameter;
+                dataBaru.jarakMatahari = ValidasiInputDouble("Jarak dari Matahari baru (juta km): ");
+                dataBaru.diameter = ValidasiInputDouble("Diameter baru (km): ");
 
                 updateParent(L, namaPlanet, dataBaru);
                 cout << "Data planet berhasil diupdate." << endl;
@@ -126,10 +131,13 @@ int main()
                 infotypeChild data;
                 cout << "Nama satelit: ";
                 cin >> data.namaSatelit;
-                cout << "Diameter (km): ";
-                cin >> data.diameter;
-                cout << "Tahun ditemukan: ";
-                cin >> data.tahunDitemukan;
+                if (findChild(P, data.namaSatelit) != nullptr)
+                {
+                    cout << "Satelit \"" << data.namaSatelit << "\" sudah ada di planet " << namaPlanet << "." << endl;
+                    continue;
+                }
+                data.diameter = ValidasiInputDouble("Diameter (km): ");
+                data.tahunDitemukan = ValidasiInputInt("Tahun ditemukan (<= 0 untuk zaman kuno): ");
 
                 adrChild C = createChild(data);
                 insertChild(P, C);
@@ -182,10 +190,13 @@ int main()
                 infotypeChild dataBaru;
                 cout << "Nama satelit baru: ";
                 cin >> dataBaru.namaSatelit;
-                cout << "Diameter baru (km): ";
-                cin >> dataBaru.diameter;
-                cout << "Tahun ditemukan baru: ";
-                cin >> dataBaru.tahunDitemukan;
+                if (dataBaru.namaSatelit != namaSatelit && findChild(P, dataBaru.namaSatelit) != nullptr)
+                {
+                    cout << "Satelit \"" << dataBaru.namaSatelit << "\" sudah ada di planet " << namaPlanet << "." << endl;
+                    continue;
+                }
+                dataBaru.diameter = ValidasiInputDouble("Diameter baru (km): ");
+                dataBaru.tahunDitemukan = ValidasiInputInt("Tahun ditemukan baru (<= 0 untuk zaman kuno): ");
 
                 updateChild(P, namaSatelit, dataBaru);
                 cout << "Data satelit berhasil diupdate." << endl;

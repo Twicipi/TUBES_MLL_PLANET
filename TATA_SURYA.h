@@ -69,4 +69,7 @@ adrChild findLargestSatelit(ListParent L);
 int totalSatelit(ListParent L);
 void delAll(ListParent &L);
 
+int ValidasiInputInt(string prompt);
+double ValidasiInputDouble(string prompt);
+
 #endif
