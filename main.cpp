@@ -11,9 +11,10 @@ void tampilkanMenu()
     cout << "6. Tambah satelit" << endl;
     cout << "7. Hapus satelit" << endl;
     cout << "8. Update satelit" << endl;
-    cout << "9. Simulasi tabrakan satelit" << endl;
-    cout << "10. Tampilkan semua planet dan satelit" << endl;
-    cout << "11. Ringkasan data tata surya" << endl;
+    cout << "9. Cari satelit" << endl;
+    cout << "10. Simulasi tabrakan satelit" << endl;
+    cout << "11. Tampilkan semua planet dan satelit" << endl;
+    cout << "12. Ringkasan data tata surya" << endl;
     cout << "0. Keluar" << endl;
 }
 
@@ -192,6 +193,41 @@ int main()
         }
         else if (pilihan == 9)
         {
+            string namaSatelit;
+            cout << "Nama satelit yang dicari: ";
+            cin >> namaSatelit;
+
+            adrParent P = L.first;
+            bool ditemukan = false;
+            while (P != nullptr)
+            {
+                adrChild C = findChild(P, namaSatelit);
+                if (C != nullptr)
+                {
+                    cout << "Satelit: " << C->info.namaSatelit
+                         << " | Planet: " << P->info.namaPlanet
+                         << " | Diameter: " << C->info.diameter << " km"
+                         << " | Ditemukan: ";
+                    if (C->info.tahunDitemukan > 0)
+                    {
+                        cout << C->info.tahunDitemukan << endl;
+                    }
+                    else
+                    {
+                        cout << "zaman kuno" << endl;
+                    }
+                    ditemukan = true;
+                }
+                P = P->next;
+            }
+
+            if (!ditemukan)
+            {
+                cout << "Satelit \"" << namaSatelit << "\" tidak ditemukan." << endl;
+            }
+        }
+        else if (pilihan == 10)
+        {
             string namaPlanet, namaA, namaB;
             cout << "Nama planet: ";
             cin >> namaPlanet;
@@ -216,11 +252,11 @@ int main()
                 }
             }
         }
-        else if (pilihan == 10)
+        else if (pilihan == 11)
         {
             printAll(L);
         }
-        else if (pilihan == 11)
+        else if (pilihan == 12)
         {
             cout << "Jumlah planet : " << nbListParent(L) << endl;
             cout << "Total satelit : " << totalSatelit(L) << endl;
@@ -238,7 +274,7 @@ int main()
         }
         else if (pilihan != 0)
         {
-            cout << "Pilihan tidak tersedia. Pilih menu 0 sampai 11." << endl;
+            cout << "Pilihan tidak tersedia. Pilih menu 0 sampai 12." << endl;
         }
     }
 
