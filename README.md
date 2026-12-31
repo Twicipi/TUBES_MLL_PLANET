@@ -1,60 +1,63 @@
 # Sistem Eksplorasi Tata Surya
 
-Tugas Besar mata kuliah Struktur Data (S1 Rekayasa Perangkat Lunak, Telkom University).
+Tugas Besar Mata Kuliah Struktur Data — Kelas SE-49-01 (S1 Rekayasa Perangkat Lunak, Telkom University).
 
-Program ini menyimpan data planet beserta satelit alaminya menggunakan **Multi Linked List** dalam bahasa C++.
+Program terminal C++ untuk mencatat dan mengelola data planet beserta satelit alaminya menggunakan struktur data **Multi Linked List (MLL)** dengan model parent–child.
 
 ## Struktur Data
 
-- **Parent (Planet)**: Singly Linked List, disimpan di `ListParent` dengan pointer `first`.
-- **Child (Satelit)**: setiap elemen planet punya list satelit sendiri yang diakses lewat `firstChild`.
+- **Parent (Planet)**: Singly Linked List yang disimpan pada `ListParent` melalui pointer `first` (*insert last*).
+- **Child (Satelit Alami)**: Setiap elemen planet memiliki Singly Linked List satelitnya sendiri melalui pointer `firstChild` (*insert last*).
 
 | Data | Atribut |
 |---|---|
-| Planet | `namaPlanet`, `tipePlanet`, `jarakMatahari` (juta km), `diameter` (km) |
-| Satelit | `namaSatelit`, `diameter` (km), `tahunDitemukan` |
+| `Planet` | `namaPlanet`, `tipePlanet`, `jarakMatahari` (juta km), `diameter` (km) |
+| `Satelit` | `namaSatelit`, `diameter` (km), `tahunDitemukan` (`<= 0` ditampilkan sebagai `zaman kuno`) |
 
 ## Struktur File
 
 | File | Isi |
 |---|---|
-| `TATA_SURYA.h` | Deklarasi struct, tipe data, dan prototype fungsi |
-| `planet.cpp` | Fungsi-fungsi untuk list planet (parent) |
-| `satelit.cpp` | Fungsi-fungsi untuk list satelit (child) |
-| `tata_surya.cpp` | Fungsi bantu sesuai konvensi modul: `isEmptyParent`, `isEmptyChild`, `dealokasiParent`, `dealokasiChild`, `updateParent`, `nbListParent`, `totalSatelit`, `delAll` |
-| `ANIMASI.h` / `animasi.cpp` | Animasi console dan jendela tampilan 3D planet beserta simulasi tabrakan satelit |
-| `main.cpp` | Program utama |
+| `TATA_SURYA.h` | Deklarasi `struct` (`Planet`, `Satelit`, `ElmParent`, `ElmChild`, `ListParent`), `typedef`, dan prototipe seluruh fungsi |
+| `planet.cpp` | Operasi list planet (parent) dan traversal gabungan: `createList`, `createParent`, `insertParent`, `findParent`, `deleteParent`, `printParent`, `printAll` |
+| `satelit.cpp` | Operasi list satelit (child) dan fitur studi kasus: `createChild`, `insertChild`, `findChild`, `deleteChild`, `printChild`, `updateChild`, `tabrakanSatelit`, `countSatelit`, `findLargestSatelit` |
+| `tata_surya.cpp` | Fungsi bantu, perhitungan, dealokasi, dan validasi input: `isEmptyParent`, `isEmptyChild`, `dealokasiParent`, `dealokasiChild`, `updateParent`, `nbListParent`, `totalSatelit`, `delAll`, `ValidasiInputInt`, `ValidasiInputDouble` |
+| `main.cpp` | Program utama (`tampilkanMenu`, menu interaktif `0–12`, serta pengecekan duplikat nama planet dan satelit) |
 | `TUBESSTD.cbp` | File project Code::Blocks |
 
-## Fungsi Satelit (Child)
+## Daftar Menu Program
 
-| Fungsi | Keterangan |
-|---|---|
-| `createChild` | Mengalokasikan elemen satelit baru |
-| `insertChild` | Menambahkan satelit di akhir list satelit milik sebuah planet |
-| `findChild` | Mencari satelit berdasarkan nama pada planet tertentu |
-| `deleteChild` | Melepas satelit dari list planetnya, alamatnya dikembalikan lewat parameter `C` |
-| `printChild` | Menampilkan semua satelit milik sebuah planet |
-| `updateChild` | Mengganti data satelit berdasarkan nama pada planet tertentu |
-| `tabrakanSatelit` | Menggabungkan dua satelit yang bertabrakan: satelit yang lebih besar di-update diameternya (volume digabung), satelit yang lebih kecil dihapus dari list |
-| `countSatelit` | Menghitung jumlah satelit pada sebuah planet |
-| `findLargestSatelit` | Mencari satelit dengan diameter terbesar di seluruh tata surya |
+| Menu | Operasi | Keterangan |
+|---|---|---|
+| `1` | Tambah planet | Cek duplikat nama planet dan validasi input jarak serta diameter (`> 0`) |
+| `2` | Hapus planet | Penghapusan kaskade: seluruh satelit milik planet tersebut ikut dihapus dan didealokasi |
+| `3` | Cari planet | Mencari planet berdasarkan nama dan menampilkan daftar satelitnya |
+| `4` | Update planet | Memperbarui data planet beserta pengecekan duplikat bila nama diubah |
+| `5` | Tampilkan daftar planet | Traversal seluruh elemen parent (`printParent`) |
+| `6` | Tambah satelit | Menambahkan satelit ke planet tertentu dengan cek duplikat nama satelit |
+| `7` | Hapus satelit | Menghapus dan mendealokasi satu satelit dari planet induknya |
+| `8` | Update satelit | Memperbarui data satelit beserta pengecekan duplikat bila nama diubah |
+| `9` | Cari satelit | Menelusuri seluruh planet untuk mencari satelit berdasarkan nama |
+| `10` | Simulasi tabrakan satelit | Menggabungkan dua satelit pada planet yang sama dengan diameter baru `d = ∛(dA³ + dB³)` (dibulatkan 1 desimal); satelit terbesar dipertahankan dan satelit terkecil dihapus |
+| `11` | Tampilkan semua planet dan satelit | Traversal dua tingkat parent dan child (`printAll`) |
+| `12` | Ringkasan data tata surya | Menampilkan jumlah planet, total satelit, dan satelit berdiameter terbesar |
+| `0` | Keluar | Membebaskan seluruh memori dengan `delAll` sebelum program berakhir |
 
 ## Cara Menjalankan
 
+### Melalui Code::Blocks
 1. Buka `TUBESSTD.cbp` di Code::Blocks.
-2. Tekan **F9** (Build and Run).
-3. Program berjalan otomatis di terminal dengan urutan:
-   1. Animasi pembuka.
-   2. Input data planet (minimal 3) lalu input satelit tiap planet (total minimal 5).
-   3. Data awal ditampilkan (`printAll`) beserta animasi penelusuran struktur Multi Linked List.
-   4. Pengujian operasi: search parent, print child per parent, search child, update child, delete child, dan delete parent. Setiap langkah bisa dilewati dengan mengetik `-`.
-   5. Simulasi 3D (opsional, jawab `y`) lalu hasil akhir beserta statistik, kemudian semua elemen didealokasi dengan `delAll`.
-4. Kontrol jendela 3D: panah kiri/kanan ganti planet, seret mouse untuk memutar, scroll untuk zoom, **T** memicu tabrakan satelit, **O** menyalakan/mematikan tabrakan otomatis, **Spasi** jeda, **R** reset kamera, **Esc** menutup jendela.
+2. Tekan **F9** (*Build and Run*).
 
-Project memakai library `gdi32` (sudah terpasang di MinGW bawaan Code::Blocks dan sudah ditambahkan di pengaturan project).
+### Melalui Terminal (g++)
+```bash
+g++ -Wall -fexceptions main.cpp planet.cpp satelit.cpp tata_surya.cpp -o TUBESSTD
+./TUBESSTD
+```
+
+> **Catatan input:** Pembacaan string menggunakan `cin >>`, sehingga nama atau tipe yang terdiri dari dua kata atau lebih ditulis menggunakan garis bawah (contoh: `Raksasa_Gas`).
 
 ## Pembagian Tugas
 
-- **Muhamad Wifi Shobron Aryapasha**: struktur data dan fungsi planet (parent)
-- **Grace Jessica**: fungsi satelit (child), program utama, animasi & tampilan 3D, dan README
+- **Muhamad Wifi Shobron Aryapasha (103022500040)**: Struktur data (`TATA_SURYA.h`), fungsi planet (parent), dan refaktor kode
+- **Grace Jessica (103022530030)**: Fungsi satelit (child), program utama (`main.cpp`), README, dan laporan
